@@ -3,20 +3,18 @@ import type { ReactNode } from 'react';
 import { EASE_CURTAIN } from '../../lib/gsap';
 import './PageTransition.css';
 
-const DURATION = 0.8;
+const DURATION = 0.75;
 
 /**
- * Обёртка страницы: при уходе шторка поднимается снизу и закрывает экран,
- * при входе — уезжает вверх, показывая название новой страницы.
+ * Переход между страницами: тёмная панель поднимается снизу,
+ * по ней прорисовывается линия «чертежа», затем панель уезжает вверх
+ * и показывает название новой страницы.
  */
 export default function PageTransition({ children, label }: { children: ReactNode; label: string }) {
   return (
     <>
       {/* без initial: transform на предке сломал бы pin у ScrollTrigger */}
-      <motion.main
-        className="page"
-        exit={{ y: -120, transition: { duration: DURATION, ease: EASE_CURTAIN } }}
-      >
+      <motion.main id="content" tabIndex={-1} className="page" exit={{ y: -80, opacity: 0.6, transition: { duration: DURATION, ease: EASE_CURTAIN } }}>
         {children}
       </motion.main>
 
@@ -26,7 +24,16 @@ export default function PageTransition({ children, label }: { children: ReactNod
         animate={{ scaleY: 0 }}
         exit={{ scaleY: 1 }}
         transition={{ duration: DURATION, ease: EASE_CURTAIN }}
-      />
+      >
+        <svg className="curtain__line" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden>
+          <motion.path
+            d="M0 1H100"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 0 }}
+            exit={{ pathLength: 1, transition: { duration: DURATION, ease: EASE_CURTAIN, delay: 0.2 } }}
+          />
+        </svg>
+      </motion.div>
 
       <motion.div
         className="curtain curtain--leave"
@@ -35,9 +42,9 @@ export default function PageTransition({ children, label }: { children: ReactNod
         exit={{ scaleY: 0 }}
       >
         <motion.span
-          className="curtain__label display"
+          className="curtain__label"
           initial={{ opacity: 1, y: 0 }}
-          animate={{ opacity: 0, y: -60, transition: { duration: 0.5, ease: EASE_CURTAIN, delay: 0.2 } }}
+          animate={{ opacity: 0, y: -24, transition: { duration: 0.45, ease: EASE_CURTAIN, delay: 0.2 } }}
         >
           {label}
         </motion.span>

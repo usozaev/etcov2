@@ -1,129 +1,87 @@
-.projects-hero {
+.pr-head {
   display: grid;
-  gap: 28px;
-  padding-top: calc(var(--header-h) + clamp(48px, 8vw, 120px));
-  padding-bottom: clamp(40px, 6vw, 80px);
+  gap: 20px;
+  padding-top: calc(var(--header-h) + clamp(40px, 6vw, 96px));
 }
 
-.projects-hero__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 32px;
-  flex-wrap: wrap;
+.pr-map {
+  padding-block: clamp(24px, 3vw, 48px) 0;
 }
-
-.projects-hero__count {
-  font-size: clamp(48px, 7vw, 120px);
-  color: var(--c-accent);
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-.projects-hero__count small {
-  font-family: var(--f-body);
-  font-size: 13px;
-  color: var(--c-ink-dim);
-  text-transform: none;
-  letter-spacing: 0.04em;
-  margin-top: 0.8em;
-}
-
-.projects-marquee {
-  padding-block: 24px;
-  border-block: 1px solid var(--c-line);
-}
-.projects-marquee__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding-right: 0.4em;
-  font-size: clamp(28px, 5vw, 80px);
-}
-.projects-marquee__item img {
-  width: 1.8em;
-  height: 1em;
-  object-fit: cover;
-  border-radius: 999px;
+.pr-map .rmap {
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
 /* ---------- Фильтр ---------- */
 
-.projects-filter {
+.pr-filter {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: clamp(32px, 4vw, 56px);
 }
-
-.projects-filter__btn {
+.pr-filter__btn {
   position: relative;
-  padding: 12px 24px;
+  padding: 10px 20px;
   border-radius: 999px;
-  border: 1px solid var(--c-line);
-  font-weight: 600;
+  border: 1px solid var(--line);
+  font-weight: 500;
+  font-size: 15px;
   transition: color 0.3s;
 }
-.projects-filter__label {
+.pr-filter__label {
   position: relative;
   z-index: 1;
 }
-.projects-filter__btn.is-active {
-  color: var(--c-bg);
+.pr-filter__btn.is-active {
+  color: var(--paper);
 }
-.projects-filter__pill {
+.pr-filter__pill {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: var(--c-accent);
+  background: var(--spruce);
 }
 
 /* ---------- Сетка ---------- */
 
-.projects-grid {
+.pr-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: clamp(20px, 3vw, 48px) clamp(16px, 2vw, 32px);
+  gap: clamp(40px, 5vw, 72px) clamp(16px, 2vw, 32px);
 }
 
 .pcard__link {
   display: grid;
-  gap: 16px;
-  perspective: 1200px;
+  gap: 14px;
 }
 
 .pcard__media {
   position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
-  overflow: hidden;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.6s var(--ease-out);
-}
-.projects-grid > .pcard:nth-child(3n + 1) .pcard__media {
   aspect-ratio: 16 / 10;
+  border-radius: var(--r-img);
+  overflow: hidden;
+  background: var(--concrete);
 }
 .pcard__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.04);
-  transition: transform 1.2s var(--ease-out), filter 0.6s;
+  transition: transform 1.2s var(--ease-out);
 }
 .pcard__link:hover .pcard__media img {
-  transform: scale(1.12);
+  transform: scale(1.06);
 }
 
 .pcard__tag {
   position: absolute;
-  left: 16px;
-  top: 16px;
-  padding: 6px 14px;
+  left: 12px;
+  top: 12px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  background: rgba(12, 13, 12, 0.55);
-  backdrop-filter: blur(8px);
+  background: rgba(243, 244, 241, 0.88);
+  color: var(--spruce);
+  backdrop-filter: blur(6px);
 }
 
 .pcard__info {
@@ -132,36 +90,36 @@
   align-items: baseline;
   gap: 16px;
 }
-.pcard__info span {
-  font-size: 13px;
-  color: var(--c-ink-dim);
-  white-space: nowrap;
-}
 .pcard__info h2 {
-  transition: color 0.3s;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
 }
 .pcard__link:hover .pcard__info h2 {
-  color: var(--c-accent);
+  background-size: 100% 1px;
 }
 
 .pcard__facts {
-  display: flex;
-  gap: 24px;
-  color: var(--c-ink-dim);
-  font-size: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
-.pcard__facts b {
-  font-family: var(--f-display);
+.pcard__facts dd {
+  margin: 2px 0 0;
   font-weight: 500;
-  color: var(--c-ink);
 }
 
 @media (max-width: 760px) {
-  .projects-grid {
+  .pr-grid {
     grid-template-columns: 1fr;
   }
   .pcard__info {
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
+  }
+  .pcard__facts {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

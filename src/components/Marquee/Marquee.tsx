@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { gsap, useGSAP } from '../../lib/gsap';
+import { gsap, prefersReducedMotion, useGSAP } from '../../lib/gsap';
 import { useLenis } from '../../providers/SmoothScroll';
 import './Marquee.css';
 
@@ -18,19 +18,31 @@ export default function Marquee({ children, speed = 4, reverse = false, classNam
 
   useGSAP(
     () => {
-      const track = ref.current!.querySelector('.marquee__track')!;
+      if (prefersReducedMotion()) return;
+      const root = ref.current!;
+      const track = root.querySelector('.marquee__track')!;
+      let paused = false;
+      const pause = () => (paused = true);
+      const play = () => (paused = false);
+      root.addEventListener('mouseenter', pause);
+      root.addEventListener('mouseleave', play);
       const wrap = gsap.utils.wrap(-50, 0);
       let x = 0;
       let dir = reverse ? -1 : 1;
 
       const tick = (_t: number, dt: number) => {
+        if (paused) return;
         if (lenis && lenis.direction) dir = (reverse ? -1 : 1) * lenis.direction;
         const boost = 1 + Math.min(Math.abs(lenis?.velocity ?? 0) * 0.15, 6);
         x = wrap(x - (speed * boost * dir * dt) / 1000);
         gsap.set(track, { xPercent: x });
       };
       gsap.ticker.add(tick);
-      return () => gsap.ticker.remove(tick);
+      return () => {
+        gsap.ticker.remove(tick);
+        root.removeEventListener('mouseenter', pause);
+        root.removeEventListener('mouseleave', play);
+      };
     },
     { scope: ref, dependencies: [lenis] },
   );

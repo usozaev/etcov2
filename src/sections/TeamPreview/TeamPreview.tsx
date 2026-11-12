@@ -13,13 +13,13 @@ export default function TeamPreview() {
   const member = team[active];
 
   return (
-    <section className="section tpreview container">
-      <div className="tpreview__head">
-        <span className="eyebrow">Команда</span>
-        <RevealText as="h2" className="display h-xl" text={'Люди\nза проектами'} />
+    <section className="section tone-paper tpreview" data-section="Команда">
+      <div className="container section-head">
+        <RevealText as="h2" className="t-h2" text="Команда" />
+        <p>Юристы, финансисты и строители. Среди нас — бывшие сотрудники Минфина России, работавшие над мерами поддержки ГЧП.</p>
       </div>
 
-      <div className="tpreview__body">
+      <div className="container tpreview__body">
         <ul className="tpreview__list">
           {team.map((m, i) => (
             <li key={m.id}>
@@ -28,7 +28,6 @@ export default function TeamPreview() {
                 className={`tpreview__row ${i === active ? 'is-active' : ''}`}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                data-cursor="Команда"
               >
                 <span className="tpreview__name">{m.name}</span>
                 <span className="tpreview__role">{m.role}</span>
@@ -52,9 +51,11 @@ export default function TeamPreview() {
         </div>
       </div>
 
-      <Link to="/team" className="link-arrow tpreview__cta">
-        Вся команда <ArrowIcon />
-      </Link>
+      <div className="container">
+        <Link to="/team" className="btn tpreview__cta">
+          Вся команда <ArrowIcon />
+        </Link>
+      </div>
     </section>
   );
 }

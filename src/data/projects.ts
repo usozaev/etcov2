@@ -7,6 +7,10 @@ export type Project = {
   title: string;
   short: string;
   region: string;
+  /** ключ точки на карте (src/data/russiaMap.ts) */
+  city: string;
+  /** срок концессии в годах — для полос на главной */
+  term: number;
   category: ProjectCategory;
   cover: string;
   gallery: string[];
@@ -28,6 +32,8 @@ export const projects: Project[] = [
     title: 'Кампус Пермь',
     short: 'Пермь',
     region: 'Пермский край',
+    city: 'perm',
+    term: 22.5,
     category: 'campus',
     cover: img('campus'),
     gallery: ['perm4', 'perm1', 'perm2', 'perm3', 'perm5', 'perm6'].map(img),
@@ -45,6 +51,8 @@ export const projects: Project[] = [
     title: 'Кампус Самара',
     short: 'Самара',
     region: 'Самарская область',
+    city: 'samara',
+    term: 20,
     category: 'campus',
     cover: img('samara1'),
     gallery: ['samara3', 'samara0', 'samara2', 'samara4', 'samara5', 'samara6', 'samara7'].map(img),
@@ -62,6 +70,8 @@ export const projects: Project[] = [
     title: 'Кампус Тюмень',
     short: 'Тюмень',
     region: 'Тюменская область',
+    city: 'tyumen',
+    term: 22,
     category: 'campus',
     cover: img('tumen1'),
     gallery: ['tumen5', 'tumen2', 'tumen3', 'tumen4', 'tumen6'].map(img),
@@ -79,6 +89,8 @@ export const projects: Project[] = [
     title: 'Кампус «Арктическая звезда»',
     short: 'Архангельск',
     region: 'Архангельская область',
+    city: 'arkhangelsk',
+    term: 22,
     category: 'campus',
     cover: img('arhangelsk'),
     gallery: ['arhangelsk3', 'arhangelsk2', 'arhangelsk'].map(img),
@@ -96,6 +108,8 @@ export const projects: Project[] = [
     title: 'Детский лагерь «Шифа»',
     short: 'Башкортостан',
     region: 'Республика Башкортостан',
+    city: 'shifa',
+    term: 12,
     category: 'camp',
     cover: img('shibaititleimage'),
     gallery: ['shibai_3', 'shibai_1', 'shibai_2', 'shibai_4', 'shibai_5'].map(img),
@@ -113,6 +127,8 @@ export const projects: Project[] = [
     title: 'Детский лагерь в Хабаровском крае',
     short: 'Хабаровск',
     region: 'Хабаровский край',
+    city: 'khabarovsk',
+    term: 17,
     category: 'camp',
     cover: img('bychihatitleimage'),
     gallery: ['bychiha_4', 'bychiha_1', 'bychiha_2', 'bychiha_3'].map(img),

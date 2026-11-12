@@ -35,7 +35,7 @@ export default function ScrollProgress() {
         right: 0,
         height: 2,
         zIndex: 150,
-        background: 'var(--c-accent)',
+        background: 'var(--ochre)',
         transformOrigin: '0 50%',
         transform: 'scaleX(0)',
       }}

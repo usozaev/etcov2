@@ -1,19 +1,40 @@
 .hero {
   position: relative;
   height: 100svh;
-  min-height: 560px;
+  min-height: 600px;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
 }
 
+/* ---------- чертёж ---------- */
+.hero__drawing {
+  position: absolute;
+  inset: calc(var(--header-h) + 4vh) 0 18vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  color: var(--spruce);
+  pointer-events: none;
+}
+.hero__drawing svg {
+  width: min(78vw, 1200px);
+  height: 100%;
+}
+.hero__drawing .d-grid .draw {
+  stroke-opacity: 0.45;
+}
+.hero__drawing .d-dims .draw {
+  stroke: var(--ochre);
+}
+
+/* ---------- рендеры ---------- */
 .hero__media {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  will-change: clip-path;
+  z-index: 1;
 }
-
 .hero__media-inner {
   position: absolute;
   inset: 0;
@@ -36,31 +57,30 @@
 .hero__slide.is-active {
   visibility: visible;
   z-index: 2;
-  animation: hero-wipe 1.6s var(--ease) both;
+  animation: hero-wipe 1.5s var(--ease) both;
 }
 .hero__slide.is-active img {
-  animation: hero-kenburns 9s var(--ease-out) both;
+  animation: hero-drift 9s var(--ease-out) both;
 }
-/* первый слайд не «вытирается», он раскрывается окном */
-.hero__slide.no-wipe {
+.hero__slide.no-wipe,
+.hero__slide.no-wipe img {
   animation-name: none;
 }
 
 @keyframes hero-wipe {
   from {
-    clip-path: inset(100% 0 0 0);
+    clip-path: inset(0 0 0 100%);
   }
   to {
     clip-path: inset(0 0 0 0);
   }
 }
-
-@keyframes hero-kenburns {
+@keyframes hero-drift {
   from {
-    transform: scale(1.25) translateY(3%);
+    transform: scale(1.14) translateX(2%);
   }
   to {
-    transform: scale(1.02) translateY(0);
+    transform: scale(1.02) translateX(0);
   }
 }
 
@@ -69,23 +89,25 @@
   inset: 0;
   z-index: 3;
   background:
-    linear-gradient(180deg, rgba(12, 13, 12, 0.45) 0%, rgba(12, 13, 12, 0) 30%),
-    linear-gradient(0deg, rgba(12, 13, 12, 0.85) 0%, rgba(12, 13, 12, 0.1) 60%);
+    linear-gradient(180deg, rgba(10, 22, 18, 0.45) 0%, rgba(10, 22, 18, 0) 22%),
+    linear-gradient(0deg, rgba(10, 22, 18, 0.82) 0%, rgba(10, 22, 18, 0) 58%);
+}
+
+/* ---------- текст ---------- */
+.hero__drawing {
+  z-index: 2;
 }
 
 .hero__content {
   position: relative;
   z-index: 4;
   width: 100%;
-  padding-bottom: clamp(32px, 5vw, 64px);
+  padding-bottom: clamp(28px, 4.5vw, 56px);
+  color: var(--spruce);
+  transition: color 0.9s var(--ease);
 }
-
-.hero__title {
-  font-size: clamp(34px, 9.6vw, 184px);
-}
-.hero__title .split-line:nth-child(2) {
-  padding-left: 0.5em;
-  color: var(--c-accent);
+.hero[data-tone='dark'] .hero__content {
+  color: var(--paper);
 }
 
 .hero__row {
@@ -93,46 +115,61 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 32px;
-  margin-top: clamp(24px, 3vw, 48px);
+  margin-top: clamp(20px, 2.4vw, 36px);
 }
 
 .hero__lead {
-  max-width: 36ch;
-  font-size: clamp(16px, 1.4vw, 21px);
-  line-height: 1.4;
+  max-width: 44ch;
+  font-weight: 300;
 }
 
 .hero__counter {
-  width: min(280px, 40vw);
+  width: min(320px, 40vw);
   display: grid;
-  gap: 10px;
-  font-size: 13px;
-}
-.hero__counter-top {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  color: var(--c-ink-dim);
-}
-.hero__counter-top .display {
-  font-size: 32px;
-  color: var(--c-ink);
+  gap: 12px;
 }
 
 .hero__progress {
-  height: 2px;
-  background: rgba(239, 237, 230, 0.2);
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
 }
-.hero__progress span {
-  display: block;
-  height: 100%;
-  background: var(--c-accent);
+.hero__tick {
+  position: relative;
+  height: 14px;
+}
+.hero__tick::before,
+.hero__tick span {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+}
+.hero__tick::before {
+  background: currentColor;
+  opacity: 0.25;
+}
+.hero__tick span {
+  background: var(--ochre);
   transform: scaleX(0);
   transform-origin: 0 50%;
 }
-.hero__progress span.is-running {
+.hero__tick.is-active span {
   animation: hero-progress linear both;
+}
+.hero__progress.is-paused .hero__tick.is-active span {
+  animation-play-state: paused;
+}
+.hero__caption-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.hero__pause {
+  flex-shrink: 0;
+  opacity: 0.8;
 }
 @keyframes hero-progress {
   to {
@@ -140,42 +177,21 @@
   }
 }
 
-.hero__caption {
-  color: var(--c-ink-dim);
-  letter-spacing: 0.04em;
-}
 
-.hero__scroll {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  top: calc(var(--header-h) + 24px);
-  width: 26px;
-  height: 42px;
-  margin-left: -13px;
-  border: 1.5px solid rgba(239, 237, 230, 0.6);
-  border-radius: 20px;
-}
-.hero__scroll span {
-  position: absolute;
-  left: 50%;
-  top: 8px;
-  width: 3px;
-  height: 8px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--c-ink);
-  animation: hero-wheel 1.8s var(--ease) infinite;
-}
-@keyframes hero-wheel {
-  0% { transform: translateY(0); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateY(16px); opacity: 0; }
+
+@media (max-width: 600px) {
+  /* ручной перенос нужен только на широком экране */
+  .hero__title br {
+    display: none;
+  }
 }
 
 @media (max-width: 860px) {
-  .hero__title .split-line:nth-child(2) {
-    padding-left: 0;
+  .hero__drawing svg {
+    width: 100%;
+  }
+  .hero__drawing {
+    inset: calc(var(--header-h) + 2vh) 0 38vh;
   }
   .hero__row {
     flex-direction: column;
@@ -183,8 +199,5 @@
   }
   .hero__counter {
     width: 100%;
-  }
-  .hero__scroll {
-    display: none;
   }
 }

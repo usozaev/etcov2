@@ -1,7 +1,6 @@
 import { AnimatePresence } from 'framer-motion';
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import Cursor from './components/Cursor/Cursor';
 import Header from './components/Header/Header';
 import Preloader from './components/Preloader/Preloader';
 import ScrollProgress from './components/ScrollProgress/ScrollProgress';
@@ -50,8 +49,9 @@ export default function App() {
   return (
     <AppReadyContext.Provider value={ready}>
       {!preloaderDone && <Preloader onReveal={() => setReady(true)} onDone={() => setPreloaderDone(true)} />}
-      <div className="grain" aria-hidden />
-      <Cursor />
+      <a href="#content" className="skip-link">
+        Перейти к содержанию
+      </a>
       <ScrollProgress />
       <Header />
       <AnimatePresence mode="wait" onExitComplete={onExitComplete}>

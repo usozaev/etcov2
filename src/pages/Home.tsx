@@ -2,17 +2,18 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Footer from '../components/Footer/Footer';
 import PageTransition from '../components/PageTransition/PageTransition';
+import SectionRail from '../components/SectionRail/SectionRail';
 import { useAppReady } from '../providers/AppReady';
 import { scrollTo, useLenis } from '../providers/SmoothScroll';
 import About from '../sections/About/About';
 import Gallery from '../sections/Gallery/Gallery';
+import Geography from '../sections/Geography/Geography';
 import Hero from '../sections/Hero/Hero';
 import Partners from '../sections/Partners/Partners';
-import ProjectsStack from '../sections/ProjectsStack/ProjectsStack';
 import Services from '../sections/Services/Services';
 import Stages from '../sections/Stages/Stages';
-import Stats from '../sections/Stats/Stats';
 import TeamPreview from '../sections/TeamPreview/TeamPreview';
+import Terms from '../sections/Terms/Terms';
 
 export default function Home() {
   const { hash } = useLocation();
@@ -33,14 +34,15 @@ export default function Home() {
     <PageTransition label="Главная">
       <Hero />
       <About />
-      <Stats />
-      <ProjectsStack />
+      <Geography />
+      <Terms />
       <Services />
       <Stages />
       <Gallery />
       <TeamPreview />
       <Partners />
       <Footer />
+      <SectionRail />
     </PageTransition>
   );
 }

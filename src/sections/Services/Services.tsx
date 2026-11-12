@@ -1,80 +1,48 @@
 import { useRef } from 'react';
 import RevealText from '../../components/RevealText/RevealText';
+import LineIcon from '../../components/svg/LineIcon';
 import { services } from '../../data/site';
 import { gsap, useGSAP } from '../../lib/gsap';
 import './Services.css';
 
-/** Горизонтальная лента услуг: секция пиннится, лента едет вбок при вертикальном скролле */
+/** Направления работы: иконки прорисовываются при появлении и заново — при наведении */
 export default function Services() {
   const ref = useRef<HTMLElement>(null);
 
-  useGSAP(
+  const { contextSafe } = useGSAP(
     () => {
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 861px)', () => {
-        const track = ref.current!.querySelector<HTMLElement>('.services__track')!;
-        const distance = () => track.scrollWidth - window.innerWidth;
-
-        const move = gsap.to(track, {
-          x: () => -distance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: ref.current,
-            pin: true,
-            scrub: 1,
-            end: () => `+=${distance()}`,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        gsap.to('.services__bar span', {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: ref.current, start: 'top top', end: () => `+=${distance()}`, scrub: true },
-        });
-
-        // параллакс картинок внутри карточек относительно горизонтального движения
-        gsap.utils.toArray<HTMLElement>('.services__card').forEach((card) => {
-          gsap.fromTo(
-            card.querySelector('img'),
-            { xPercent: -12 },
-            {
-              xPercent: 12,
-              ease: 'none',
-              scrollTrigger: { trigger: card, containerAnimation: move, start: 'left right', end: 'right left', scrub: true },
-            },
-          );
-        });
+      gsap.utils.toArray<HTMLElement>('.svc__card').forEach((card, i) => {
+        const st = { trigger: card, start: 'top 88%' };
+        gsap.fromTo(card.querySelectorAll('.draw'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.2, stagger: 0.12, delay: (i % 3) * 0.12, ease: 'power2.inOut', scrollTrigger: st });
+        gsap.from(card.querySelectorAll('.svc__text > *'), { y: 24, opacity: 0, duration: 0.9, stagger: 0.08, delay: (i % 3) * 0.12 + 0.2, scrollTrigger: st });
       });
+      gsap.fromTo('.svc__grid', { '--grid-line': 0 }, { '--grid-line': 1, duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: '.svc__grid', start: 'top 85%' } });
     },
     { scope: ref },
   );
 
-  return (
-    <section ref={ref} className="services">
-      <div className="services__track">
-        <div className="services__intro">
-          <span className="eyebrow">Что мы делаем</span>
-          <RevealText as="h2" className="display h-l" text={'Полный\nцикл\nпроекта'} />
-          <p className="services__hint">Листайте — лента движется вбок →</p>
-        </div>
+  const redraw = contextSafe((e: React.MouseEvent<HTMLElement>) => {
+    const paths = e.currentTarget.querySelectorAll('.draw');
+    gsap.fromTo(paths, { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: 0.8, stagger: 0.06, ease: 'power2.out', overwrite: true });
+  });
 
-        {services.map((s, i) => (
-          <article className="services__card" key={s.title}>
-            <div className="services__img">
-              <img src={s.image} alt="" loading="lazy" />
-            </div>
-            <div className="services__text">
-              <span className="services__num">0{i + 1}</span>
-              <h3 className="h-m display">{s.title}</h3>
-              <p>{s.text}</p>
+  return (
+    <section ref={ref} className="section tone-concrete svc" data-section="Направления">
+      <div className="container section-head">
+        <RevealText as="h2" className="t-h2" text="Чем мы занимаемся" />
+        <p>Берём на себя весь цикл: от финансовой модели до обслуживания готового объекта.</p>
+      </div>
+
+      <div className="container svc__grid">
+        {services.map((s) => (
+          <article className="svc__card" key={s.title} onMouseEnter={redraw}>
+            <LineIcon name={s.icon} size={56} />
+            <div className="svc__text">
+              <h3 className="t-h3">{s.title}</h3>
+              <p className="t-dim">{s.text}</p>
             </div>
           </article>
         ))}
-      </div>
-
-      <div className="services__bar container" aria-hidden>
-        <span />
       </div>
     </section>
   );

@@ -7,16 +7,17 @@
 
 .team-marquee {
   padding-block: 20px;
-  border-block: 1px solid var(--c-line);
+  border-block: 1px solid var(--line);
 }
 .team-marquee__item {
-  font-size: clamp(22px, 3vw, 44px);
-  text-transform: none;
+  font-weight: 300;
+  font-size: clamp(20px, 2.2vw, 32px);
+  letter-spacing: -0.02em;
   padding-right: 0.6em;
 }
 .team-marquee__item i {
   font-style: normal;
-  color: var(--c-accent);
+  color: var(--ochre);
   margin-left: 0.6em;
 }
 
@@ -38,7 +39,7 @@
 
 .tcard__photo {
   aspect-ratio: 3 / 4;
-  border-radius: var(--radius);
+  border-radius: var(--r-img);
   overflow: hidden;
 }
 .tcard__photo .reveal-img {
@@ -47,35 +48,32 @@
 }
 .tcard__photo img {
   object-position: 50% 20%;
-  filter: grayscale(1) contrast(1.05);
-  transition: filter 0.8s;
+  filter: grayscale(1);
+  transition: filter 0.8s, transform 1.2s var(--ease-out);
 }
 .tcard:hover .tcard__photo img {
   filter: grayscale(0);
+  transform: scale(1.04);
 }
 
 .tcard__meta {
   display: grid;
   gap: 6px;
 }
-.tcard__index {
-  font-size: 12px;
-  color: var(--c-accent);
-  letter-spacing: 0.1em;
-}
 .tcard__name {
-  font-family: var(--f-display);
   font-weight: 500;
-  font-size: clamp(17px, 1.5vw, 24px);
-  line-height: 1.15;
-  transition: color 0.3s;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.25;
+  justify-self: start;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
 }
 .tcard:hover .tcard__name {
-  color: var(--c-accent);
+  background-size: 100% 1px;
 }
 .tcard__role {
   font-size: 14px;
-  color: var(--c-ink-dim);
+  color: var(--ink-dim);
 }
 
 /* ---------- Модалка ---------- */
@@ -84,7 +82,7 @@
   position: fixed;
   inset: 0;
   z-index: 250;
-  background: rgba(12, 13, 12, 0.8);
+  background: rgba(20, 37, 31, 0.72);
   backdrop-filter: blur(12px);
   display: grid;
   place-items: center;
@@ -96,8 +94,8 @@
   height: min(780px, calc(100svh - 2 * var(--gutter)));
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  background: var(--c-bg-2);
-  border-radius: var(--radius);
+  background: var(--spruce);
+  border-radius: var(--r-img);
   overflow: hidden;
 }
 
@@ -117,6 +115,7 @@
 .tmodal__body {
   position: relative;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: clamp(28px, 4vw, 56px);
   display: grid;
   gap: 18px;
@@ -130,28 +129,25 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--c-line);
+  border: 1px solid var(--line);
   transition: background 0.3s, color 0.3s, transform 0.5s var(--ease);
 }
 .tmodal__close:hover {
-  background: var(--c-accent);
-  color: var(--c-bg);
+  background: var(--ochre);
+  color: var(--spruce);
   transform: rotate(90deg);
 }
 
 .bio {
   display: grid;
   gap: 14px;
-  color: var(--c-ink-dim);
+  color: var(--ink-dim);
 }
 .bio h4 {
   margin-top: 8px;
-  font-family: var(--f-display);
   font-weight: 500;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--c-ink);
+  font-size: 15px;
+  color: var(--ink);
 }
 .bio ul {
   margin: 0;
@@ -160,7 +156,7 @@
   gap: 6px;
 }
 .bio li::marker {
-  color: var(--c-accent);
+  color: var(--ochre);
 }
 
 @media (max-width: 960px) {
@@ -186,4 +182,9 @@
   .team-grid > .tcard:nth-child(even) {
     margin-top: 0;
   }
+}
+
+.tmodal__role {
+  color: var(--ochre);
+  margin-top: -8px;
 }

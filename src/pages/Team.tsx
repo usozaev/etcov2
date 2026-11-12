@@ -19,9 +19,14 @@ export default function Team() {
   const lenis = useLenis();
   const ready = useAppReady();
   const ref = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (selected) lenis?.stop();
+    if (selected) {
+      lenis?.stop();
+      // фокус в модалку — чтобы клавиатура и скринридер оказались внутри
+      requestAnimationFrame(() => closeRef.current?.focus());
+    }
     else if (ready) lenis?.start();
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSelected(null);
     window.addEventListener('keydown', onKey);
@@ -45,33 +50,31 @@ export default function Team() {
   return (
     <PageTransition label="Команда">
       <div ref={ref}>
-        <section className="team-hero container">
-          <span className="eyebrow">Люди</span>
-          <RevealText as="h1" by="char" trigger="ready" delay={0.7} className="display h-xxl" text="Команда" />
-          <p className="lead">
-            Профессионалы, которые строили рынок ГЧП в России: от разработки законодательства до запуска объектов
-            в эксплуатацию.
+        <section className="team-hero tone-paper container">
+          <RevealText as="h1" trigger="ready" delay={0.6} className="t-display" text="Команда" />
+          <p className="t-lead t-dim">
+            Опыт в Минфине России, инфраструктурных холдингах и консалтинге: от разработки законодательства о ГЧП до ввода
+            объектов в эксплуатацию.
           </p>
         </section>
 
         <Marquee speed={3} className="team-marquee">
           {EXPERTISE.map((e) => (
-            <span className="team-marquee__item display" key={e}>
+            <span className="team-marquee__item" key={e}>
               {e}
-              <i>/</i>
+              <i aria-hidden>/</i>
             </span>
           ))}
         </Marquee>
 
-        <section className="section container">
+        <section className="section tone-paper container">
           <div className="team-grid">
             {team.map((m, i) => (
-              <button key={m.id} className="tcard" onClick={() => setSelected(m)} data-cursor="Подробнее">
+              <button key={m.id} className="tcard" onClick={() => setSelected(m)} aria-label={`${m.name}, подробнее`}>
                 <motion.div layoutId={`photo-${m.id}`} className="tcard__photo">
                   <RevealImage src={m.photo} alt={m.name} parallax={6} delay={(i % 3) * 0.12} />
                 </motion.div>
                 <div className="tcard__meta">
-                  <span className="tcard__index">0{i + 1}</span>
                   <h2 className="tcard__name">{m.name}</h2>
                   <p className="tcard__role">{m.role}</p>
                 </div>
@@ -84,7 +87,10 @@ export default function Team() {
       <AnimatePresence>
         {selected && (
           <motion.div
-            className="tmodal"
+            className="tmodal tone-dark"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.name}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { delay: 0.2 } }}
@@ -102,11 +108,11 @@ export default function Team() {
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.35, duration: 0.7, ease: [0.16, 1, 0.3, 1] } }}
                 exit={{ opacity: 0, y: 20, transition: { duration: 0.2 } }}
               >
-                <button className="tmodal__close" onClick={() => setSelected(null)} aria-label="Закрыть">
+                <button ref={closeRef} className="tmodal__close" onClick={() => setSelected(null)} aria-label="Закрыть">
                   ✕
                 </button>
-                <span className="eyebrow">{selected.role}</span>
-                <h2 className="display h-m">{selected.name}</h2>
+                <h2 className="t-h2">{selected.name}</h2>
+                <span className="t-small tmodal__role">{selected.role}</span>
                 <Bio text={selected.bio} />
               </motion.div>
             </div>

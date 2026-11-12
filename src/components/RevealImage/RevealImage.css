@@ -1,8 +1,8 @@
 .reveal-img {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--c-bg-2);
+  border-radius: var(--r-img);
+  background: var(--concrete);
 }
 
 .reveal-img__inner {
