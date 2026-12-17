@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новости — Эталонные Концессии</title>
+<meta name="description" content="Новости и публикации о проектах ООО «Эталонные Концессии»: кампусы и детские центры отдыха.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/news.css">
+
+<header class="nav scrolled" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Эталонные Концессии — на главную"><img class="lg-c" src="img/lg-c-1.png" alt="Эталонные Концессии"><img class="lg-w" src="img/in-logo-1.png" alt="" aria-hidden="true"></a>
+    <nav aria-label="Основная навигация"><ul class="nav-links">
+      <li><a href="index.html#models">О компании</a></li>
+      <li><a href="index.html#projects">Проекты</a></li>
+      <li><a href="news.html" class="on" aria-current="page">Новости</a></li>
+      <li><a href="index.html#team">Команда</a></li>
+    </ul></nav>
+    <a href="index.html#contact" class="btn btn-primary">Контакты
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mm"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mm" hidden><div class="wrap"><ul>
+    <li><a href="index.html#models">О компании</a></li><li><a href="index.html#projects">Проекты</a></li><li><a href="news.html">Новости</a></li><li><a href="index.html#team">Команда</a></li><li><a href="index.html#contact">Контакты</a></li>
+  </ul></div></div>
+</header>
+
+<main class="np">
+
+  <!-- список новостей -->
+  <section class="np-list" id="list">
+    <div class="wrap">
+      <nav class="np-crumbs" aria-label="Навигационная цепочка"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Новости</span></nav>
+      <div class="np-head">
+        <h1>Новости <em>и публикации</em></h1>
+        <p>Как продвигаются наши проекты: кампусы и детские центры отдыха в регионах России.</p>
+      </div>
+      <div class="np-filter" id="filter" role="group" aria-label="Фильтр по проекту"></div>
+      <ul class="np-grid" id="grid"></ul>
+      <p class="np-empty" id="empty" hidden>По этому проекту новостей пока нет.</p>
+      <div class="np-more-wrap"><button type="button" class="btn btn-primary np-more" id="more" hidden>Показать ещё</button></div>
+    </div>
+  </section>
+
+  <!-- одна новость -->
+  <article class="np-art" id="article" hidden>
+    <div class="wrap">
+      <nav class="np-crumbs" aria-label="Навигационная цепочка"><a href="index.html">Главная</a><span aria-hidden="true">/</span><a href="news.html">Новости</a></nav>
+      <header class="np-art-head">
+        <div class="n-meta"><time id="aDate"></time><span class="tg" id="aTag"></span></div>
+        <h1 id="aTitle"></h1>
+      </header>
+      <figure class="np-cover" id="aCover"><img id="aImg" alt=""></figure>
+      <div class="np-body" id="aBody"></div>
+      <div class="np-art-foot">
+        <a class="np-src" id="aSrc" href="#" target="_blank" rel="noopener" hidden></a>
+        <a class="all-news" href="news.html"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H1M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Все новости</a>
+      </div>
+    </div>
+    <section class="np-related" aria-labelledby="relH">
+      <div class="wrap">
+        <h2 id="relH">Другие новости</h2>
+        <ul class="np-grid" id="related"></ul>
+      </div>
+    </section>
+  </article>
+
+  <!-- новость не найдена -->
+  <section class="np-404" id="notfound" hidden>
+    <div class="wrap">
+      <h1>Новость не найдена</h1>
+      <p>Возможно, ссылка устарела. Посмотрите все публикации.</p>
+      <a class="btn btn-primary" href="news.html">Все новости</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand"><img src="img/in-logo-1.png" alt="Эталонные Концессии"><p>Частная инвестиционная компания полного цикла. Инфраструктурные концессии в России.</p></div>
+      <div class="f-col"><h4>Разделы</h4><ul><li><a href="index.html#models">О компании</a></li><li><a href="index.html#projects">Проекты</a></li><li><a href="news.html">Новости</a></li><li><a href="index.html#team">Команда</a></li></ul></div>
+      <div class="f-col"><h4>Контакты</h4><ul><li><span>info@system-ko.ru</span></li><li><span>+7 (495) 921-49-69</span></li><li><span>105066, Москва, БЦ Токмаков, пер. Токмаков, д. 5, стр. 1</span></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 ООО «Эталонные Концессии». ИНН 7814823662</span><span>et-co.ru</span></div>
+  </div>
+</footer>
+
+<script src="js/news-data.js"></script>
+<script src="js/news.js"></script>

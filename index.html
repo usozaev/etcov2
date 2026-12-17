@@ -1,18 +1,198 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Эталонные концессии: кампусы и детские лагеря по модели концессии" />
-    <meta name="theme-color" content="#F3F4F1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <title>Эталонные концессии</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эталонные Концессии</title>
+<meta name="claude:search" content="Черновик корпоративного сайта инвестиционной компании, работающей в сфере ГЧП и концессий: кампусы и детские центры. Одностраничный лендинг с фото-героем, ключевыми цифрами, картой проектов, анимированной схемой экспертизы, перечнем услуг, портфелем проектов, новостями, командой и контактами.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<div class="intro" id="intro" aria-hidden="true"><div class="in-box"><div class="in-logo"><img src="img/in-logo-1.png" alt=""></div><div class="in-line"></div><div class="in-cap">Частная инвестиционная компания</div></div></div>
+<script src="js/01.js"></script>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Эталонные Концессии — наверх"><img class="lg-c" src="img/lg-c-1.png" alt="Эталонные Концессии"><img class="lg-w" src="img/in-logo-1.png" alt="" aria-hidden="true"></a>
+    <nav aria-label="Основная навигация"><ul class="nav-links">
+      <li><a href="#models">О компании</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#media">Медиа</a></li>
+      <li><a href="#team">Команда</a></li>
+    </ul></nav>
+    <a href="#contact" class="btn btn-primary">Контакты
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mm"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mm" hidden><div class="wrap"><ul>
+    <li><a href="#models">О компании</a></li><li><a href="#projects">Проекты</a></li><li><a href="#media">Медиа</a></li><li><a href="#team">Команда</a></li><li><a href="#contact">Контакты</a></li>
+  </ul></div></div>
+</header>
+
+<script src="js/02.js"></script>
+<script src="js/03.js"></script>
+<main>
+<section class="hero" id="top">
+  <div class="slides" id="slides">
+    <div class="slide on" style="background-image:url(img/slides-1.webp)"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left">
+                <h1 aria-label="Наш вклад в ваше наследие"><span class="w"><span>Наш</span></span> <span class="w"><span>вклад</span></span> <span class="w"><span>в ваше</span></span> <span class="w"><span>наследие</span></span></h1>
+        <p class="hero-sub ani d2">Частная инвестиционная компания полного цикла.</p>
+        <div class="no1card ani d3"><b><span class="ns">№</span>1</b><div class="u">в России</div><div class="l">в сфере строительства кампусов</div></div>
+
+      </div>
+    </div>
+  </div>
+  </section>
+
+<section class="sec" id="geo" style="padding-top:clamp(96px,11vw,150px)">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow"><img src="img/eyebrow-1.png" alt="">Где мы работаем</div><h2>География <em>бизнеса</em></h2></div>
+    </div>
+    <div class="map rv" id="map"><img src="img/image-1.webp" alt="Карта России с регионами проектов ЭК" width="1600" height="933"><div class="pop" id="pop"><img alt=""><div></div></div></div>
+  </div>
+</section>
+
+<section class="kpi" aria-label="Ключевые показатели">
+  <div class="wrap">
+    <div class="kpi-row">
+      <div class="kp"><b><i data-count="170">170</i><sup>+</sup></b><div class="u">млрд руб.</div><div class="l">инвестиций</div></div>
+      <div class="kp"><b><i data-count="300">300</i><sup>+</sup></b><div class="u">млрд руб.</div><div class="l">вклад в ВВП</div></div>
+      <div class="kp"><b><i data-count="630">630</i><sup>+</sup></b><div class="u">тыс. м²</div><div class="l">новых площадей</div></div>
+    </div>
+  </div>
+</section>
+<script src="js/04.js"></script>
+
+
+<section class="sec svc-sec" id="services">
+  <div class="wrap">
+    <div class="svc">
+      <div class="head rv">
+        <div><div class="eyebrow"><img src="img/eyebrow-2.png" alt="">Направления</div><h2>Чем мы занимаемся</h2></div>
+        <p>Берём на себя весь цикл: от финансовой модели до обслуживания готового объекта.</p>
+      </div>
+      <ul class="svc-grid rv">
+        <li class="svc-it"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h28"/><path d="M10 32V22M17 32V16M24 32V19M31 32V10"/><path d="M8 17l8-7 7 4 10-8"/><path d="M28 6h5v5"/></svg><h4>Инвестиции</h4><p>Собственный и привлечённый капитал на всех этапах проекта.</p></li>
+        <li class="svc-it"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="5" width="24" height="30" rx="3"/><path d="M14 13h12M14 19h12M14 25h7"/><circle cx="27" cy="27" r="4"/><path d="M30 30l3 3"/></svg><h4>Предпроектная подготовка</h4><p>Финансовая модель, условия финансирования, оценка рисков.</p></li>
+        <li class="svc-it"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15L20 6l15 9"/><path d="M7 15h26"/><path d="M10 19v10M17 19v10M23 19v10M30 19v10"/><path d="M6 33h28"/></svg><h4>Финансирование</h4><p>Акционерное и долговое финансирование по международным стандартам.</p></li>
+        <li class="svc-it"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="9" r="3"/><path d="M18.6 11.6L9 34M21.4 11.6L31 34"/><path d="M12 27c5 3 11 3 16 0"/></svg><h4>Технический консалтинг</h4><p>Инженерные и проектные решения, технический надзор.</p></li>
+        <li class="svc-it"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 34h28"/><path d="M9 34V18h10v16M19 34V10h12v24"/><path d="M23 15h4M23 20h4M23 25h4M12 23h4M12 28h4"/></svg><h4>Девелопмент</h4><p>Строительство «под ключ» вместе с прилегающей территорией.</p></li>
+        <li class="svc-it"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="5"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4M9.4 9.4l2.8 2.8M27.8 27.8l2.8 2.8M9.4 30.6l2.8-2.8M27.8 12.2l2.8-2.8"/></svg><h4>Эксплуатация</h4><p>Управление объектом и сервисы на весь срок соглашения.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="sec comp on-dark" id="models">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow"><img src="img/eyebrow-2.png" alt="">Почему мы</div><h2>Наша <em>экспертиза</em></h2></div>
+    </div>
+    <div class="ex-panels rv"><img class="ex-wm" src="img/ex-wm-1.png" alt="" aria-hidden="true">
+      <article class="exp" tabindex="0"><span class="num">01</span><h3>Проектное финансирование и ГЧП</h3><div class="rev"><p>Частная инвестиционная компания, специализирующаяся на реализации крупных инфраструктурных проектов на принципах государственно-частного партнёрства и проектного финансирования.</p></div><div class="ln"></div></article>
+      <article class="exp" tabindex="0"><span class="num">02</span><h3>Полный жизненный цикл</h3><div class="rev"><p>Реализуем проекты полного жизненного цикла по модели BOT/BOOT (Build-Own-Operate-Transfer), включая структурирование, строительство, платную эксплуатацию и передачу публичной стороне по истечении сроков реализации проекта.</p></div><div class="ln"></div></article>
+      <article class="exp" tabindex="0"><span class="num">03</span><h3>Партнёрская экосистема</h3><div class="rev"><p>Обладаем уникальной возможностью привлекать профильных отраслевых партнёров для реализации проектов, что позволяет эффективно управлять рисками, объединять необходимые компетенции и обеспечивать успешную реализацию проектов на всех этапах жизненного цикла.</p></div><div class="ln"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="proj-sec on-dark" id="projects">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow"><img src="img/eyebrow-2.png" alt="">Портфель</div><h2>Портфель <em>проектов</em></h2></div>
+    </div>
+    <div class="film" id="film" role="tablist" aria-label="Проекты"></div>
+  </div>
+  <div class="stage" id="stage" role="tabpanel">
+    <div class="wrap">
+      <div class="st-body" id="stBody">
+        <div class="st-meta"><span id="stType"></span></div>
+        <h3 class="st-title" id="stTitle"></h3>
+        <div class="st-stats" id="stStats"></div>
+        <button type="button" class="st-open" id="stOpen">Смотреть проект <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="st-arrows"><div class="wrap"><div class="st-dots" id="stDots" role="group" aria-label="Фото проекта"></div><button type="button" id="pPrev" aria-label="Предыдущий проект"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M13 7H1M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pNext" aria-label="Следующий проект"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  </div>
+</section>
+
+<section class="sec news" id="media">
+  <div class="wrap">
+    <div class="news-head rv">
+      <div><div class="eyebrow"><img src="img/eyebrow-1.png" alt="">Медиа</div><h2>Пресса <em>о нас</em></h2></div>
+      <a class="all-news" href="news.html">Все публикации <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="news-grid">
+      <article class="nf rv" id="newsLead"></article>
+      <ul class="nl rv" id="newsList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec team" id="team"><div class="wrap"><div class="head rv"><div><div class="eyebrow"><img src="img/eyebrow-1.png" alt="">Руководство</div><h2>Команда</h2></div></div><div class="tp-body rv"><ul class="tp-list"><li><button type="button" class="tp-row on" data-i="0"><span class="tp-name">Еремин Валерий Евгеньевич</span><span class="tp-role">Генеральный директор</span></button></li><li><button type="button" class="tp-row" data-i="1"><span class="tp-name">Киселев Андрей Николаевич</span><span class="tp-role">Генеральный директор ООО «Промстрой»</span></button></li><li><button type="button" class="tp-row" data-i="2"><span class="tp-name">Павлючёнок Анатолий Иосифович</span><span class="tp-role">Заместитель генерального директора</span></button></li><li><button type="button" class="tp-row" data-i="3"><span class="tp-name">Созаев Сослан Тотразович</span><span class="tp-role">Заместитель генерального директора</span></button></li><li><button type="button" class="tp-row" data-i="4"><span class="tp-name">Голубев Артем Владимирович</span><span class="tp-role">Директор финансово-юридического департамента</span></button></li><li><button type="button" class="tp-row" data-i="5"><span class="tp-name">Столков Андрей Александрович</span><span class="tp-role">Заместитель генерального директора</span></button></li></ul><div class="tp-photo"><img class="on" src="img/team-eremin.webp" alt="Еремин Валерий Евгеньевич"><img src="img/team-kiselev.webp" alt="Киселев Андрей Николаевич"><img src="img/team-pavljuchenok.webp" alt="Павлючёнок Анатолий Иосифович"><img src="img/team-sozaev.webp" alt="Созаев Сослан Тотразович"><img src="img/team-golubev.webp" alt="Голубев Артем Владимирович"><img src="img/team-stolkov.webp" alt="Столков Андрей Александрович"></div></div></div></section>
+
+<section class="partners" aria-label="Наши партнёры">
+  <div class="label rv">Наши партнёры</div>
+  <div class="marquee"><div class="track"><div class="logo-cell"><img class="" src="img/logo-cell-1.png" alt="Сбер"></div><div class="logo-cell"><img class="" src="img/logo-cell-2.png" alt="Группа «Эталон»"></div><div class="logo-cell"><img class="sq" src="img/sq-1.png" alt="МТС"></div><div class="logo-cell"><img class="" src="img/logo-cell-1.png" alt="Сбер"></div><div class="logo-cell"><img class="" src="img/logo-cell-2.png" alt="Группа «Эталон»"></div><div class="logo-cell"><img class="sq" src="img/sq-1.png" alt="МТС"></div></div></div>
+</section>
+
+<section class="sec ct" id="contact">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow"><img src="img/eyebrow-1.png" alt="">Как нас найти</div><h2>Контакты</h2></div>
+    </div>
+    <div class="ct-grid rv">
+      <div class="ct-map">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.670241%2C55.768355&amp;z=16&amp;pt=37.670241%2C55.768355%2Cpm2blm" title="Офис ЭК на карте" loading="lazy" allowfullscreen></iframe>
+        <a class="ct-open" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D0%B5%D1%80.%20%D0%A2%D0%BE%D0%BA%D0%BC%D0%B0%D0%BA%D0%BE%D0%B2%2C%205%D1%811" target="_blank" rel="noopener">Открыть в Яндекс Картах <svg width="11" height="11" fill="none" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <dl class="ct-list">
+        <div><dt>Email</dt><dd><a href="mailto:info@system-ko.ru">info@system-ko.ru</a></dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+74959214969">+7 495 921-49-69</a></dd></div>
+        <div><dt>Адрес</dt><dd class="addr">Москва, БЦ «Токмаков»,<br>пер. Токмаков, д. 5, стр. 1,<br>5–6 этаж</dd></div>
+        <div><dt>Время работы</dt><dd>Пн–Пт, 9:00–18:00</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvT" hidden>
+  <div class="pv-gal" id="pvG">
+    <button type="button" class="pv-arr l" id="pvPrevImg" aria-label="Предыдущее фото"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M13 7H1M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="pv-arr r" id="pvNextImg" aria-label="Следующее фото"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="pv-th" id="pvTh"></div>
+  </div>
+  <div class="pv-info">
+    <div class="pv-reg" id="pvR"></div>
+    <h3 id="pvT"></h3>
+    <span class="status" id="pvS"></span>
+    <div class="pv-st" id="pvD"></div>
+    <div class="pv-nav"><button type="button" id="pvPrev"></button><button type="button" id="pvNext" style="text-align:right"></button></div>
+  </div>
+  <button type="button" class="pv-x" id="pvX" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand"><img src="img/in-logo-1.png" alt="Эталонные Концессии"><p>Частная инвестиционная компания полного цикла. Инфраструктурные концессии в России.</p></div>
+      <div class="f-col"><h4>Разделы</h4><ul><li><a href="#models">О компании</a></li><li><a href="#projects">Проекты</a></li><li><a href="#media">Медиа</a></li><li><a href="news.html">Новости</a></li><li><a href="#team">Команда</a></li></ul></div>
+      
+      <div class="f-col"><h4>Контакты</h4><ul><li><span>info@system-ko.ru</span></li><li><span>+7 (495) 921-49-69</span></li><li><span>105066, Москва, БЦ Токмаков, пер. Токмаков, д. 5, стр. 1</span></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 ООО «Эталонные Концессии». ИНН 7814823662</span><span>et-co.ru</span></div>
+  </div>
+</footer>
+
+<script src="js/news-data.js"></script>
+<script src="js/05.js"></script>
+<script src="js/06.js"></script>
+<script src="js/07.js"></script>
+<script src="js/08.js"></script>
+<div class="tm" id="tm" role="dialog" aria-modal="true" aria-labelledby="tmName"><div class="tm-card"><button type="button" class="tm-x" id="tmX" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="tm-ph"><img id="tmImg" alt=""></div><div class="tm-info"><h3 id="tmName"></h3><div class="tm-role" id="tmRole"></div><div class="tm-bio" id="tmBio"></div></div></div></div>
+<script src="js/09.js"></script>
